@@ -1,1 +1,2 @@
-<router-outlet/>
+<app-header [cart]="cart()" [totalItems]="totalItems()" [cartTotal]="cartTotal()"/>
+<router-outlet (activate)="onActivate($event)"/>

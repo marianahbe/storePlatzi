@@ -1,0 +1,148 @@
+// Variables
+$max-width: 100%;  // Ancho máximo del contenido
+$padding: 1rem;      // Relleno interior (p-4)
+$gap-lg: 2rem;       // Espacio grande (entre logo/nav y nav/carrito)
+$gap-md: 1.5rem;     // Espacio mediano (entre enlaces de navegación)
+$logo-height: 3rem; // Altura para la imagen/SVG (h-6/w-6)
+$text-color: #333;   // Color de texto general
+
+nav {
+  width: 100%;
+  // border-bottom: 1px solid #eee; // Opcional: una línea para separar el nav
+
+  .header-container {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: $padding;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; // Alinea los lados izquierdo y derecho
+  }
+
+  // Contenedor que agrupa el Logo y la Navegación (Izquierda)
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: $gap-lg; // Espacio entre el logo y los enlaces de navegación
+
+    // Estilos del Logo (enlace .logo)
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: $text-color;
+
+      img {
+        height: $logo-height;
+        margin-right: 0.5rem;
+      }
+
+      span {
+        font-size: 1.25rem; // Tamaño de texto para el nombre (text-xl)
+        font-weight: 600;   // Seminegrita
+        white-space: nowrap;
+      }
+    }
+
+    // Estilos de los Enlaces de Navegación (ul .nav-links)
+    .nav-links {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: $gap-md; // Espacio entre cada <li>
+
+      a {
+        text-decoration: none;
+        color: $text-color;
+
+        // Estilos para el enlace activo y al pasar el ratón
+        &[aria-current="page"],
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  // Contenedor del Carrito (Derecha)
+  .header-right {
+    display: flex;
+    align-items: center;
+
+    .cart-button {
+      padding: 0 1rem; // Un poco de padding horizontal alrededor del botón/icono
+      background: none;
+      border: none;
+      cursor: pointer;
+
+      svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        stroke: $text-color; // Color del icono
+        stroke-width: 1.5;
+      }
+    }
+  }
+}
+
+// Variables opcionales para facilitar cambios
+$sidebar-width: 18rem; // w-72 (18rem)
+$z-index-fixed: 40;    // z-40
+$border-color: #d1d1d1; // borde (border-l-4 border-red)
+$bg-color: #ffffff;    // bg-white
+$padding: 1rem;         // p-4
+$transition-duration: 0.3s; // Para la animación de entrada/salida
+
+.cart-sidebar {
+  // Clases principales del contenedor:
+  // fixed border-l-4 top-0 right-0 bg-white z-40 w-72 h-screen p-4 overflow-y-auto transition-transform translate-x-full
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: $z-index-fixed;
+  width: $sidebar-width;
+  height: 100vh; // h-screen
+  padding: $padding;
+  overflow-y: auto;
+  background-color: $bg-color;
+  border-left: 4px solid $border-color; // border-l-4
+
+  // Animación y Estado Oculto
+  transition: transform $transition-duration ease-in-out; // transition-transform
+  transform: translateX(100%); // translate-x-full (oculto fuera de la pantalla a la derecha)
+  
+  &.is-open {
+    transform: translateX(0); 
+  }
+
+
+  // Contenedor del encabezado: flex justify-between items-center
+  & > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $padding; // Añadido un pequeño margen para separar del contenido del carrito
+    
+    // Título del carrito: text-xl
+    p {
+      font-size: 1.25rem; // text-xl
+    }
+
+    // Botón de cerrar
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+
+      // SVG del icono: w-6 h-6
+      svg {
+        width: 1.5rem; // w-6
+        height: 1.5rem; // h-6
+        stroke: currentColor;
+        stroke-width: 1.5;
+      }
+    }
+  }
+}

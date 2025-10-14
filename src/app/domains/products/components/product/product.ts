@@ -1,5 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
+import { ProductM } from '../../../shared/models/product';
+
 @Component({
   selector: 'app-product',
   imports: [],
@@ -7,15 +9,12 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   styleUrl: './product.scss'
 })
 export class Product {
-  @Input({required: true}) img: string= '';
-  @Input({required: true}) price: number= 0;
-  @Input({required: true}) title: string= '';
+  @Input({required: true}) product!: ProductM;
 
   @Output() addToCart = new EventEmitter();
 
   addToCartHandler(){
-    console.log('click from child');
-    this.addToCart.emit('message from child ' + this.title);
+    this.addToCart.emit(this.product);
   }
 }
 

@@ -1,9 +1,9 @@
 <div class="product-card">
     <img 
-        [src]="img" 
+        [src]="product.image" 
         alt="image">
-    <h3>{{title}}</h3>
-    <p>{{price}}</p>
+    <h3>{{product.title}}</h3>
+    <p>{{product.price}}</p>
     <button (click)="addToCartHandler()">Add to cart</button>
 </div>
 
