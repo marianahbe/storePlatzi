@@ -1,12 +1,12 @@
 import { Component, signal, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Product } from './../../components/product/product';
+import { ProductC } from './../../components/product/product';
 
 import { ProductM } from './../../../shared/models/product'
 
 @Component({
   selector: 'app-list',
-  imports: [CommonModule, Product],
+  imports: [CommonModule, ProductC],
   templateUrl: './list.html',
   styleUrl: './list.scss'
 })

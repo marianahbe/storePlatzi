@@ -1,7 +1,8 @@
-import { Component, signal, Input } from '@angular/core';
+import { Component, signal, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { ProductM } from '../../models/product';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-header',
@@ -11,18 +12,17 @@ import { ProductM } from '../../models/product';
 })
 export class Header {
   hideSideMenu = signal(true);
-  public cartItems: ProductM[] = [];
 
-  @Input() totalItems: number = 0;
+  private cartService = inject(CartService)
 
-  @Input() cartTotal: number = 0;
+  // 1. Array de productos únicos (para el @for en el sidebar)
+  public cartItems = this.cartService.cartItems; 
+  
+  // 2. Total de unidades (para el badge)
+  public totalItems = this.cartService.totalItems;
 
-  @Input({ required: true })
-  set cart(value: ProductM[]) {
-    this.cartItems = value; 
-    // El console.log (ahora debe aparecer si app.ts envía nueva referencia)
-    console.log('HEADER DEBUG: Carrito actualizado. Total de ítems:', value.length);
-  }
+  // 3. Total monetario (para el resumen)
+  public cartTotal = this.cartService.cartTotal;
 
   toogleSideMenu(){
     this.hideSideMenu.update(prevState => !prevState)

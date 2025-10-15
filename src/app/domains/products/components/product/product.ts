@@ -1,14 +1,14 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 import { ProductM } from '../../../shared/models/product';
 
 @Component({
   selector: 'app-product',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './product.html',
   styleUrl: './product.scss'
 })
-export class Product {
+export class ProductC {
   @Input({required: true}) product!: ProductM;
 
   @Output() addToCart = new EventEmitter();
