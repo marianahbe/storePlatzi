@@ -64,7 +64,7 @@
     @for (product of cartItems(); track product.id){
         <div>
         <p>{{product.title}}</p>
-        <img src="{{product.image}}"> 
+        <img src="{{product.images[0]}}"> 
         <p>{{product.quantity}} x ${{product.price}}</p> 
         </div>
     }
