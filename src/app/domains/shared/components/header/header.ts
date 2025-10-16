@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 
 import { ProductM } from '../../models/product';
 import { CartService } from '../../services/cart';
+import { RouterLinkWithHref } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [ CommonModule],
+  imports: [ CommonModule, RouterLinkWithHref],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })

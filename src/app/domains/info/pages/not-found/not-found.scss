@@ -1,0 +1,75 @@
+// Variables para colores y tipografía (opcional, pero útil)
+$primary-color: #2e1f0a; // Azul
+$text-dark: #1F2937;
+$text-light: #6B7280;
+$white: #FFFFFF;
+
+// Estilos específicos para este componente
+:host {
+    // Esto asegura que el componente ocupe todo el espacio de la vista
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: $white;
+}
+
+.error-page {
+    // No necesita width/height: 100% porque :host ya lo maneja.
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.container {
+    padding: 32px 16px;
+    margin: auto;
+}
+
+.content {
+    text-align: center;
+    max-width: 384px;
+    margin: 0 auto;
+}
+
+.code {
+    margin-bottom: 16px;
+    font-size: 144px;
+    font-weight: 800;
+    color: $primary-color;
+    letter-spacing: -0.025em;
+}
+
+.title {
+    margin-bottom: 16px;
+    font-size: 30px;
+    font-weight: 700;
+    color: $text-dark;
+}
+
+.description {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 300;
+    color: $text-light;
+}
+
+.button {
+    display: inline-flex;
+    background-color: $primary-color;
+    color: $white;
+    // Estilos del botón
+    padding: 10px 20px;
+    margin-top: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    // Efecto hover simple
+    &:hover {
+        background-color: darken($primary-color, 10%);
+    }
+}
